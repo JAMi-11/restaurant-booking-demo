@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, created INTEGER NOT NULL, hours TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS bookings (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, session TEXT NOT NULL, ref TEXT NOT NULL,
+  date TEXT NOT NULL, start INTEGER NOT NULL, mins INTEGER NOT NULL, table_id TEXT NOT NULL, party INTEGER NOT NULL,
+  name TEXT NOT NULL, phone TEXT NOT NULL, note TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'confirmed', source TEXT NOT NULL DEFAULT 'online');
+CREATE INDEX IF NOT EXISTS bookings_slot ON bookings (session, date, table_id);
+CREATE TABLE IF NOT EXISTS menu_state (session TEXT NOT NULL, item TEXT NOT NULL, price REAL NOT NULL, sold_out INTEGER NOT NULL, PRIMARY KEY (session, item));
